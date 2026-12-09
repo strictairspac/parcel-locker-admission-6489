@@ -1,4 +1,4 @@
-VERSION = 1
+VERSION = 2
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS documents (
@@ -79,4 +79,44 @@ CREATE TABLE IF NOT EXISTS responses (
 CREATE INDEX IF NOT EXISTS changes_by_document ON changes(document_id, change_no DESC);
 CREATE INDEX IF NOT EXISTS impression_actor ON impressions(actor, generation);
 CREATE INDEX IF NOT EXISTS journal_generation ON journal(generation, event DESC);
+CREATE TABLE IF NOT EXISTS referral_events (
+    event_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    edition TEXT NOT NULL,
+    referral_id TEXT NOT NULL,
+    kind TEXT NOT NULL CHECK(kind IN ('found','selected','received','rejected')),
+    bag_id TEXT,
+    slot_id TEXT,
+    minute INTEGER,
+    actor TEXT NOT NULL DEFAULT 'local',
+    retry_key TEXT,
+    detail TEXT NOT NULL DEFAULT '{}',
+    created TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE (edition, referral_id, kind)
+);
+CREATE INDEX IF NOT EXISTS referral_events_edition_kind ON referral_events(edition, kind);
+CREATE INDEX IF NOT EXISTS referral_events_referral ON referral_events(edition, referral_id);
+CREATE TABLE IF NOT EXISTS handovers (
+    handover_no INTEGER PRIMARY KEY AUTOINCREMENT,
+    station TEXT NOT NULL,
+    actor TEXT NOT NULL,
+    minute INTEGER,
+    generation INTEGER,
+    watermark INTEGER NOT NULL,
+    snapshot_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    a_found INTEGER NOT NULL CHECK(a_found >= 0),
+    a_received INTEGER NOT NULL CHECK(a_received >= 0),
+    a_rejected INTEGER NOT NULL CHECK(a_rejected >= 0),
+    a_pending INTEGER NOT NULL CHECK(a_pending >= 0),
+    b_found INTEGER NOT NULL CHECK(b_found >= 0),
+    b_received INTEGER NOT NULL CHECK(b_received >= 0),
+    b_rejected INTEGER NOT NULL CHECK(b_rejected >= 0),
+    b_pending INTEGER NOT NULL CHECK(b_pending >= 0),
+    direction TEXT NOT NULL CHECK(direction IN ('up','down','flat')),
+    verdict TEXT NOT NULL CHECK(verdict IN ('a_higher','b_higher','equal')),
+    staff_edition TEXT NOT NULL CHECK(staff_edition IN ('A','B')),
+    tie_edition TEXT CHECK(tie_edition IN ('A','B')),
+    note TEXT NOT NULL DEFAULT '',
+    payload TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS handovers_station_no ON handovers(station, handover_no DESC);
 """

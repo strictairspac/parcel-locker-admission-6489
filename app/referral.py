@@ -1,0 +1,63 @@
+"""转介版本成效与交班对照的领域入口。
+
+实现位于 :mod:`app.handover`；本模块以“转介（referral）”这一业务名词
+再导出同一套能力，保持调用方命名与业务文档一致。
+"""
+
+from app.handover import (
+    CANONICAL_A_FOUND,
+    CANONICAL_B_FOUND,
+    CANONICAL_HANDOVER_MINUTE,
+    CANONICAL_PENDING_REF,
+    CANONICAL_RESOLVE_MINUTE,
+    CANONICAL_RECEIVED,
+    DIRECTION_DOWN,
+    DIRECTION_FLAT,
+    DIRECTION_UP,
+    EDITION_A,
+    EDITION_B,
+    EDITION_TITLES,
+    EVENT_KINDS,
+    KIND_FOUND,
+    KIND_REJECTED,
+    KIND_RECEIVED,
+    KIND_SELECTED,
+    STATION_BRIDGE,
+    build_comparison,
+    canonical_scenario_events,
+    compare_edition_rates,
+    compare_fractions,
+    compare_rates,
+    create_handover,
+    get_comparison,
+    handover_dict,
+    handover_view,
+    ingest_referral_events,
+    live_view,
+    load_canonical_scenario,
+    normalize_edition,
+    normalize_kind,
+    record_events,
+    record_receipt,
+    record_receipt_event,
+    resolve_pending_receipt,
+    snapshot_handover,
+    stats_overview,
+    submit_receipt,
+    take_handover,
+)
+
+__all__ = [
+    "CANONICAL_A_FOUND", "CANONICAL_B_FOUND", "CANONICAL_HANDOVER_MINUTE",
+    "CANONICAL_PENDING_REF", "CANONICAL_RESOLVE_MINUTE", "CANONICAL_RECEIVED",
+    "DIRECTION_DOWN", "DIRECTION_FLAT", "DIRECTION_UP", "EDITION_A", "EDITION_B",
+    "EDITION_TITLES", "EVENT_KINDS", "KIND_FOUND", "KIND_REJECTED",
+    "KIND_RECEIVED", "KIND_SELECTED", "STATION_BRIDGE", "build_comparison",
+    "canonical_scenario_events", "compare_edition_rates", "compare_fractions",
+    "compare_rates", "create_handover", "get_comparison", "handover_dict",
+    "handover_view", "ingest_referral_events", "live_view",
+    "load_canonical_scenario", "normalize_edition", "normalize_kind",
+    "record_events", "record_receipt", "record_receipt_event",
+    "resolve_pending_receipt", "snapshot_handover", "stats_overview",
+    "submit_receipt", "take_handover",
+]

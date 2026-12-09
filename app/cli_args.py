@@ -36,6 +36,24 @@ def parser():
     changes.add_argument("--limit", type=int, default=25)
     events = commands.add_parser("audit", help="Read the mutation trail")
     events.add_argument("--after", type=int, default=0)
+    ref_events = commands.add_parser("referral-events",
+                                     help="批量登记转介查到去向、已选格与回执记录")
+    ref_events.add_argument("input", nargs="?", help="JSON 事件文件，- 表示标准输入")
+    ref_events.add_argument("--key", help="幂等键，同账号同键重放读回原结果")
+    receipt = commands.add_parser("referral-receipt",
+                                  help="登记一单收件/拒收回执，重试不重复计件")
+    receipt.add_argument("input", nargs="?", help="JSON 回执文件，- 表示标准输入")
+    receipt.add_argument("--key", help="幂等键，同账号同键重放读回原结果")
+    handover = commands.add_parser("handover",
+                                   help="发布下一版转介并冻结新桥站交班对照栏")
+    handover.add_argument("input", nargs="?", help="可选 JSON 请求，缺省为空对象")
+    handover.add_argument("--key", help="幂等键，同账号同键重放读回原结果")
+    comparison = commands.add_parser("comparison",
+                                     help="读取新班对照栏与乙版最新完成率回读")
+    comparison.add_argument("--handover-no", type=int, default=None)
+    scenario = commands.add_parser("scenario",
+                                   help="重演新桥站甲版2000/乙版2001交班与一分钟回执")
+    scenario.add_argument("--outcome", choices=("received", "rejected"), default="received")
     serve = commands.add_parser("serve", help="Start the standard-library HTTP service")
     serve.add_argument("--host", default="127.0.0.1")
     serve.add_argument("--port", default=8000, type=int)

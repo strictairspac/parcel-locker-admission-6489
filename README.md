@@ -21,6 +21,20 @@ python3 -m app deltas --limit 4
 python3 -m unittest
 ```
 
+新桥站交班对照情景（甲版 2000 次查到去向/1 次收件，乙版 2001 次/1 次且有一袋已选格）：
+
+```sh
+python3 -m app --db data/bridge.sqlite3 scenario --outcome received
+python3 -m app --db data/bridge.sqlite3 --role viewer comparison
+python3 -m app --db data/bridge.sqlite3 --role viewer referral-receipt examples/referral-receipt.json
+python3 -m app --db data/bridge.sqlite3 handover examples/handover.json --key bridge-handover-1
+```
+
+`scenario` 在同一库内依次完成：灌入两版计数 → 发布交班对照栏（精确分数比较，
+交班时刻乙版 `1/2001` 低于甲版 `1/2000`，配人甲版；粗舍入才会误报持平）→
+一分钟后登记已选格那袋的收件/拒收并原样重试一次 → 回读最新乙版相对甲版的
+升降方向。`received` 分支回读转为升（乙版 `2/2001`），`rejected` 分支保持降。
+
 正常样例首条结果为 `BR-A02`。异常样例命令报告结构化输入错误。
 可在已配置 pytest 的测试环境中运行 `pytest -q`。
 
@@ -66,6 +80,7 @@ app/                  Python 应用入口、命令和 HTTP 服务
   mutations.py        在同一事务内执行领域操作和重新发布
   feedback.py        曝光与反馈登记
   journal.py         幂等回执和审计事件
+  handover.py        转介甲乙版计数、精确完成率、交班对照栏快照与成效回读
   domain/            本业务查询、写入规则与演示数据
     contracts.py    项目约定、演示数据和可用操作
     engine.py       在线检索、推荐或答案选择

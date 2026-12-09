@@ -55,6 +55,12 @@ def dispatch_get(service, actor, path, query):
         return {"events": service.events(actor, query_integer(query, "after", 0))}
     if path == "/v1/measurements":
         return service.measurements(actor, query_integer(query, "generation"))
+    if path == "/v1/handover":
+        return service.handover_view(actor, query_integer(query, "handover_no", optional=True))
+    if path == "/v1/referral/comparison":
+        return service.handover_view(actor, query_integer(query, "handover_no", optional=True))
+    if path == "/v1/referral/stats":
+        return service.referral_stats(actor)
     raise Missing("No such endpoint")
 
 
@@ -65,6 +71,14 @@ def dispatch_post(service, actor, path, payload, key):
         return service.preview(actor, payload)
     if path == "/v1/feedback":
         return service.add_feedback(actor, payload)
+    if path == "/v1/referral/events":
+        return service.record_referral_events(actor, payload, key)
+    if path == "/v1/referral/receipt":
+        return service.record_referral_receipt(actor, payload, key)
+    if path in ("/v1/handover", "/v1/referral/handover"):
+        return service.create_handover(actor, payload, key)
+    if path == "/v1/referral/scenario":
+        return service.bridge_scenario(actor, payload.get("outcome", "received"))
     commands = {"ingest", "stage", "publish", "rollback", "operate"}
     prefix = "/v1/"
     if path.startswith(prefix) and path[len(prefix):] in commands:

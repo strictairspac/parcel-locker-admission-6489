@@ -51,6 +51,17 @@ def command_handler(args, service, actor):
         return {"events": service.events(actor, args.after)}
     if command == "measurements":
         return service.measurements(actor, args.generation)
+    if command == "comparison":
+        return service.handover_view(actor, args.handover_no)
+    if command == "scenario":
+        return service.bridge_scenario(actor, args.outcome)
+    if command in {"referral-events", "referral-receipt", "handover"}:
+        body = input_file(args.input) if args.input else {}
+        if command == "referral-events":
+            return service.record_referral_events(actor, body, args.key)
+        if command == "referral-receipt":
+            return service.record_referral_receipt(actor, body, args.key)
+        return service.create_handover(actor, body, args.key)
     body = input_file(args.input)
     if command == "search":
         return service.search(actor, body, args.observe)

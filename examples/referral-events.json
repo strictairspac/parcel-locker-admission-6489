@@ -1,0 +1,10 @@
+{
+  "events": [
+    {"edition": "A", "referral_id": "A-R0001", "kind": "found", "minute": 505},
+    {"edition": "A", "referral_id": "A-R0001", "kind": "received", "minute": 535},
+    {"edition": "B", "referral_id": "B-R0001", "kind": "found", "minute": 510},
+    {"edition": "B", "referral_id": "B-R0001", "kind": "received", "minute": 535},
+    {"edition": "B", "referral_id": "B-R2001", "kind": "found", "minute": 510},
+    {"edition": "B", "referral_id": "B-R2001", "kind": "selected", "minute": 535, "slot_id": "BR-A02"}
+  ]
+}

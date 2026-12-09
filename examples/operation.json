@@ -1,0 +1,10 @@
+{
+  "command": "observe_bank",
+  "expected_generation": 1,
+  "payload": {
+    "bank": "BANK-BRIDGE",
+    "minute": 509,
+    "bank_revision": 7,
+    "closed_ok": false
+  }
+}

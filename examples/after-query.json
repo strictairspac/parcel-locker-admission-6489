@@ -1,0 +1,13 @@
+{
+  "text": "bridge",
+  "station": "bridge",
+  "minute": 510,
+  "dimensions": [
+    310,
+    230,
+    140
+  ],
+  "mass_g": 7200,
+  "upright": true,
+  "allow_walk": true
+}
